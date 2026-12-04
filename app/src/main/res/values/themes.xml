@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Heicify" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:colorPrimary">#FF00897B</item>
+        <item name="android:colorPrimaryDark">#FF00695C</item>
+        <item name="android:colorAccent">#FF00897B</item>
+        <item name="android:colorControlActivated">#FF00897B</item>
+        <item name="android:windowBackground">#FFF3F5F8</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowSoftInputMode">adjustResize</item>
+    </style>
+</resources>

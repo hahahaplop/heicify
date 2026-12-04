@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- photo card -->
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M36,32 H68 A6,6 0 0 1 74,38 V64 A6,6 0 0 1 68,70 H36 A6,6 0 0 1 30,64 V38 A6,6 0 0 1 36,32 Z" />
+    <!-- sun -->
+    <path android:fillColor="#FFFFB300"
+        android:pathData="M58,43 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0 Z" />
+    <!-- mountains -->
+    <path android:fillColor="#FF00897B"
+        android:pathData="M34,64 L46,49 L54,58 L59,53 L70,64 Z" />
+    <!-- shrink badge: white ring + orange disc + down arrow -->
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M55.75,68 a12.25,12.25 0 1,0 24.5,0 a12.25,12.25 0 1,0 -24.5,0 Z" />
+    <path android:fillColor="#FFFF8F00"
+        android:pathData="M58.25,68 a9.75,9.75 0 1,0 19.5,0 a9.75,9.75 0 1,0 -19.5,0 Z" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="2.6"
+        android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M68,62 L68,73.5 M63.5,69 L68,73.5 L72.5,69" />
+</vector>
