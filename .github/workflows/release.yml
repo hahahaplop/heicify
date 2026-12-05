@@ -1,0 +1,55 @@
+name: Release APK
+# Publishes a signed APK as a GitHub release whenever main has a versionName that isn't released yet.
+# Obtainium watches these releases.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read version
+        id: v
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(sed -n "s/.*versionName '\(.*\)'.*/\1/p" app/build.gradle | head -1)
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          if gh release view "v$V" >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"; echo "v$V is already released – nothing to do."
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.v.outputs.exists == 'false'
+        uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - if: steps.v.outputs.exists == 'false'
+        uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.13' }
+      - name: Build signed release APK
+        if: steps.v.outputs.exists == 'false'
+        env:
+          RELEASE_KEYSTORE_B64: ${{ secrets.RELEASE_KEYSTORE_B64 }}
+          RELEASE_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
+        run: |
+          if [ -z "$RELEASE_KEYSTORE_B64" ] || [ -z "$RELEASE_STORE_PASSWORD" ]; then
+            echo "::error::Add the RELEASE_KEYSTORE_B64 and RELEASE_STORE_PASSWORD repository secrets first."; exit 1
+          fi
+          echo "$RELEASE_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
+          export RELEASE_KEYSTORE="$RUNNER_TEMP/release.jks"
+          gradle assembleRelease --no-daemon
+          cp app/build/outputs/apk/release/app-release.apk "spacesaver-${{ steps.v.outputs.version }}.apk"
+          rm -f "$RUNNER_TEMP/release.jks"
+      - name: Publish GitHub release
+        if: steps.v.outputs.exists == 'false'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.v.outputs.version }}
+          name: Photo & Video space saver ${{ steps.v.outputs.version }}
+          target_commitish: ${{ github.sha }}
+          generate_release_notes: true
+          files: spacesaver-${{ steps.v.outputs.version }}.apk
